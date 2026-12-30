@@ -16,6 +16,7 @@ FILES = (
     "snippets/aurorasauce.json",
     "README.md",
     "README.ja.md",
+    "images/icon.png",
 )
 
 
@@ -29,6 +30,7 @@ def package(output: Path) -> Path:
         '<Default Extension="json" ContentType="application/json"/>'
         '<Default Extension="js" ContentType="application/javascript"/>'
         '<Default Extension="md" ContentType="text/markdown"/>'
+        '<Default Extension="png" ContentType="image/png"/>'
         '<Default Extension="vsixmanifest" ContentType="text/xml"/>'
         "</Types>"
     )
@@ -46,7 +48,9 @@ def package(output: Path) -> Path:
         '<InstallationTarget Id="Microsoft.VisualStudio.Code"/>'
         "</Installation><Dependencies/>"
         '<Assets><Asset Type="Microsoft.VisualStudio.Code.Manifest" '
-        'Path="extension/package.json" Addressable="true"/></Assets>'
+        'Path="extension/package.json" Addressable="true"/>'
+        '<Asset Type="Microsoft.VisualStudio.Services.Icons.Default" '
+        'Path="extension/images/icon.png" Addressable="true"/></Assets>'
         "</PackageManifest>"
     )
     output.parent.mkdir(parents=True, exist_ok=True)

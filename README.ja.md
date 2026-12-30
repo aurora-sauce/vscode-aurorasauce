@@ -20,10 +20,13 @@ Discord へは接続せず、秘密値も読み書きしません）。
 
 ## 📦 VSIX から入れる
 
-GitHub Release から `aurorasauce-vscode-0.1.0.vsix` を取得し、
+このリポジトリの [GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases) から
+`aurorasauce-vscode-0.1.0.vsix` を取得し、
 VS Code の「拡張機能: VSIX からインストール...」で選んでください。
 
 ## 🚀 公開について
 
 マーケットプレイス公開には発行者アカウントと個人用アクセストークン
-が必要です。手順はリポジトリ直下の `PUBLISHING.md` を見てください。
+が必要です。手順は本体リポジトリの
+[PUBLISHING.md](https://github.com/aurora-sauce/aurorasauce/blob/main/PUBLISHING.md)
+を見てください。

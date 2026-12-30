@@ -21,10 +21,13 @@ stdio; it never connects to Discord and reads no secrets).
 
 ## 📦 Install from a VSIX
 
-Download `aurorasauce-vscode-0.1.0.vsix` from the GitHub Release, then
-run **Extensions: Install from VSIX...** in VS Code and pick the file.
+Download `aurorasauce-vscode-0.1.0.vsix` from this repository's
+[GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases),
+then run **Extensions: Install from VSIX...** in VS Code and pick
+the file.
 
 ## 🚀 Publishing
 
 Marketplace publishing needs a publisher account and a personal access
-token; see `PUBLISHING.md` in the repository root for the checklist.
+token; see [PUBLISHING.md](https://github.com/aurora-sauce/aurorasauce/blob/main/PUBLISHING.md)
+in the core repository for the checklist.
