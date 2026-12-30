@@ -5,6 +5,13 @@ The format follows Keep a Changelog and Semantic Versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Real extension tests (`test/extension.test.js`): package
+  references, grammar/snippet JSON, `formatText`, and
+  `definedNames`. `npm test` runs them after the syntax check.
+- README (English/Japanese) now leads with Marketplace install.
+
 ## [0.1.1] - 2026-12-30
 
 ### Fixed
