@@ -1,0 +1,11 @@
+# 📌 VSIXへ入れないもの
+.github/**
+scripts/**
+dist/**
+test/**
+.vscode/**
+**/*.map
+*.vsix
+.editorconfig
+.gitignore
+release-notes.md

@@ -44,11 +44,21 @@ def package(output: Path) -> Path:
         f'Publisher="{manifest["publisher"]}"/>'
         f"<DisplayName>{manifest['displayName']}</DisplayName>"
         f"<Description>{manifest['description']}</Description>"
+        "<Tags>aurorasauce,asl,programming-language,learning</Tags>"
+        "<Categories>Programming Languages,Snippets,Formatters</Categories>"
+        "<GalleryFlags>Public</GalleryFlags>"
+        "<Properties>"
+        '<Property Id="Microsoft.VisualStudio.Code.Engine" '
+        f'Value="{manifest["engines"]["vscode"]}"/>'
+        "</Properties>"
+        "<Icon>extension/images/icon.png</Icon>"
         "</Metadata><Installation>"
         '<InstallationTarget Id="Microsoft.VisualStudio.Code"/>'
         "</Installation><Dependencies/>"
         '<Assets><Asset Type="Microsoft.VisualStudio.Code.Manifest" '
         'Path="extension/package.json" Addressable="true"/>'
+        '<Asset Type="Microsoft.VisualStudio.Services.Content.Details" '
+        'Path="extension/README.md" Addressable="true"/>'
         '<Asset Type="Microsoft.VisualStudio.Services.Icons.Default" '
         'Path="extension/images/icon.png" Addressable="true"/></Assets>'
         "</PackageManifest>"
@@ -69,6 +79,6 @@ if __name__ == "__main__":
     target = (
         Path(sys.argv[1])
         if len(sys.argv) > 1
-        else ROOT / "dist" / "aurorasauce-vscode-0.1.0.vsix"
+        else ROOT / "dist" / f"aurorasauce-vscode-{json.loads((EXTENSION / 'package.json').read_text('utf-8'))['version']}.vsix"
     )
     print(package(target))

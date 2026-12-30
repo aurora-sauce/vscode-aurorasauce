@@ -21,7 +21,7 @@ Discord へは接続せず、秘密値も読み書きしません）。
 ## 📦 VSIX から入れる
 
 このリポジトリの [GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases) から
-`aurorasauce-vscode-0.1.0.vsix` を取得し、
+`aurorasauce-vscode-0.1.1.vsix` を取得し、
 VS Code の「拡張機能: VSIX からインストール...」で選んでください。
 
 ## 🚀 公開について
