@@ -5,6 +5,15 @@ The format follows Keep a Changelog and Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-30
+
+### Fixed
+
+- VSIX packaging switched to the official `vsce package`, so the
+  Marketplace listing is created as public instead of private
+  (the hand-written manifest lacked the public gallery flag and
+  the extension did not appear in VS Code search).
+
 ### Changed
 
 - Marketplace publishing switched from a personal access token to

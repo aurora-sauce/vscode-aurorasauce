@@ -21,7 +21,7 @@ stdio; it never connects to Discord and reads no secrets).
 
 ## 📦 Install from a VSIX
 
-Download `aurorasauce-vscode-0.1.0.vsix` from this repository's
+Download `aurorasauce-vscode-0.1.1.vsix` from this repository's
 [GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases),
 then run **Extensions: Install from VSIX...** in VS Code and pick
 the file.

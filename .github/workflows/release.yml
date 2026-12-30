@@ -49,7 +49,8 @@ jobs:
       # 📦 VSIXを作り、チェックサムを添える
       - name: 📦 VSIXを作成
         run: |
-          python scripts/package_vscode.py
+          mkdir -p dist
+          npx --yes @vscode/vsce@^4 package --out "dist/aurorasauce-vscode-$(node -p "require('./package.json').version").vsix"
           cd dist && sha256sum *.vsix > SHA256SUMS && cat SHA256SUMS
       - name: 🚀 GitHub Releaseを作成
         env:
