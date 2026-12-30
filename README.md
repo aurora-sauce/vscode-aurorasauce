@@ -28,6 +28,8 @@ the file.
 
 ## 🚀 Publishing
 
-Marketplace publishing needs a publisher account and a personal access
-token; see [PUBLISHING.md](https://github.com/aurora-sauce/aurorasauce/blob/main/PUBLISHING.md)
+Marketplace publishing uses GitHub Actions Trusted Publishing
+(OIDC) via the `publish-vscode.yml` workflow, so no personal access
+token is needed once the policy is registered on the Marketplace
+side. See [PUBLISHING.md](https://github.com/aurora-sauce/aurorasauce/blob/main/PUBLISHING.md)
 in the core repository for the checklist.

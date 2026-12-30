@@ -26,7 +26,8 @@ VS Code の「拡張機能: VSIX からインストール...」で選んでく�
 
 ## 🚀 公開について
 
-マーケットプレイス公開には発行者アカウントと個人用アクセストークン
-が必要です。手順は本体リポジトリの
+マーケットプレイス公開はGitHub ActionsのTrusted Publishing
+（OIDC）で行い、`publish-vscode.yml` ワークフローを手動実行します。
+PATは不要で、Marketplace側へのポリシー登録が前提です。手順は本体リポジトリの
 [PUBLISHING.md](https://github.com/aurora-sauce/aurorasauce/blob/main/PUBLISHING.md)
 を見てください。
