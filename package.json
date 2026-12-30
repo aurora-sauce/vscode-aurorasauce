@@ -17,7 +17,8 @@
   "categories": [
     "Programming Languages",
     "Snippets",
-    "Formatters"
+    "Formatters",
+    "Linters"
   ],
   "keywords": [
     "aurorasauce",
@@ -72,5 +73,11 @@
   },
   "scripts": {
     "test": "node --check extension.js && node test/extension.test.js"
-  }
+  },
+  "qna": "https://github.com/aurora-sauce/vscode-aurorasauce/issues",
+  "galleryBanner": {
+    "color": "#071018",
+    "theme": "dark"
+  },
+  "preview": false
 }

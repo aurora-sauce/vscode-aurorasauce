@@ -7,6 +7,12 @@ The format follows Keep a Changelog and Semantic Versioning.
 
 ### Added
 
+- Marketplace metadata parity with the SabaLang extension: `qna`,
+  `galleryBanner`, `preview`, and the `Linters` category
+  (diagnostics via `asl check`).
+
+### Added
+
 - Real extension tests (`test/extension.test.js`): package
   references, grammar/snippet JSON, `formatText`, and
   `definedNames`. `npm test` runs them after the syntax check.
