@@ -4,6 +4,7 @@
   "description": "Aurora Sauce Language (.asl) support: highlighting, snippets, completion, diagnostics and formatting",
   "version": "0.1.0",
   "publisher": "i-mabu",
+  "icon": "images/icon.png",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
