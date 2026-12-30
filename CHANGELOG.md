@@ -5,6 +5,12 @@ The format follows Keep a Changelog and Semantic Versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- Marketplace publishing switched from a personal access token to
+  GitHub Actions Trusted Publishing (OIDC); no PAT or secrets are
+  needed once the policy is registered on the Marketplace side.
+
 ### Added
 
 - Extension icon (`images/icon.png`) and `icon` in `package.json`.
