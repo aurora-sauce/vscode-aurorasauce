@@ -1,35 +1,47 @@
+![aurorasauce バナー：オーロラ色の湯気が立つソースの器とトマト](assets/aurorasauce-banner.jpg)
+
 # 🍅 Aurora Sauce Language for VS Code
 
-[English](README.md) | [日本語](README.ja.md)
+![aurorasauce の流れ図：材料、レシピ、味見、仕上げる](assets/aurorasauce-flow.jpg)
 
-Editor support for Aurora Sauce Language (`.asl`):
+[日本語](README.md) | [English](README.en.md)
 
-- Syntax highlighting, bracket matching and auto-closing pairs
-- Snippets for `say` / `add` / `recipe` / `if` / `repeat` / `while` /
-  `try` / `ask`
-- Completion for keywords, names defined in the file, and common
-  built-ins
-- Hover descriptions for keywords and defined names
-- Diagnostics by running `asl check` (set `aurorasauce.aslPath` if the
-  `asl` command is not on your PATH)
-- Document formatting (same indentation rules as `asl format`) and
-  document symbols for recipes and variables
+Aurora Sauce Language（`.asl`）のエディタ支援です。
 
-Other editors can use the language server instead: `asl lsp`
-(diagnostics, completion, hover, formatting and document symbols over
-stdio; it never connects to Discord and reads no secrets).
+- シンタックスハイライト、括弧の対応付けと自動補完
+- `say` / `add` / `recipe` / `if` / `repeat` / `while` / `try` /
+  `ask` のスニペット
+- キーワード、ファイル内で定義した名前、よく使う組み込みの補完
+- キーワードと定義済み名前のホバー説明
+- `asl check` による診断（`asl` コマンドが PATH に無い場合は
+  `aurorasauce.aslPath` を設定してください）
+- ドキュメント整形（`asl format` と同じ字下げ）と、レシピ・変数の
+  ドキュメントシンボル
 
-## 📦 Install from a VSIX
+ほかのエディタでは言語サーバー `asl lsp` が使えます（診断・補完・
+ホバー・整形・ドキュメントシンボルを標準入出力で受け渡します。
+Discord へは接続せず、秘密値も読み書きしません）。
 
-Download `aurorasauce-vscode-0.1.1.vsix` from this repository's
-[GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases),
-then run **Extensions: Install from VSIX...** in VS Code and pick
-the file.
+## 📦 導入
 
-## 🚀 Publishing
+VS Codeマーケットプレイスで「Aurora Sauce Language」を検索して導入できます（[Marketplaceページ](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce)）。
 
-Marketplace publishing uses GitHub Actions Trusted Publishing
-(OIDC) via the `publish-vscode.yml` workflow, so no personal access
-token is needed once the policy is registered on the Marketplace
-side. See [PUBLISHING.md](https://github.com/aurora-sauce/aurorasauce/blob/main/PUBLISHING.md)
-in the core repository for the checklist.
+### VSIX から入れる
+
+このリポジトリの [GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases) から
+`aurorasauce-vscode-0.1.2.vsix` を取得し、
+VS Code の「拡張機能: VSIX からインストール...」で選んでください。
+
+## 🚀 公開について
+
+マーケットプレイス公開はGitHub ActionsのTrusted Publishing
+（OIDC）で行い、`publish-vscode.yml` ワークフローを手動実行します。
+PATは不要で、Marketplace側へのポリシー登録が前提です。手順は本体リポジトリの
+[PUBLISHING.md](https://github.com/aurora-sauce/aurorasauce/blob/main/PUBLISHING.md)
+を見てください。
+
+## 📚 ドキュメント
+
+- [コントリビューション](CONTRIBUTING.md) / [セキュリティ](SECURITY.md)
+- [更新履歴](CHANGELOG.md)
+- [リリース準備の下書き](docs/release-draft.md)

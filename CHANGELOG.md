@@ -1,9 +1,29 @@
-# Changelog
+# 📝 更新履歴
 
-All notable changes to Aurora Sauce Language VS Code extension are documented here.
-The format follows Keep a Changelog and Semantic Versioning.
+[日本語](CHANGELOG.md) | [English](CHANGELOG.en.md)
+
+Aurora Sauce Language VS Code拡張の主な変更を記録します。
+形式はKeep a Changelog、版はSemantic Versioningに従います。
+日本語版が正本です。
 
 ## [Unreleased]
+
+## [0.1.2] - 2026-12-31
+
+- docs・CONTRIBUTING・SECURITY等へ説明画像と流れ図を追加しました。
+- READMEへ生成バナー画像を追加しました。
+
+### 追加
+
+- 拡張の実テスト（`test/extension.test.js`）を追加した（package.jsonの参照先、文法・スニペットJSON、`formatText`、`definedNames`）
+- マーケットプレイス用メタデータをそろえた（`qna`、`galleryBanner`、`preview`、`Linters` カテゴリ）
+- CONTRIBUTING・SECURITY（日本語正本・英語版）、相対リンク切れ検査、リリース準備の下書き（`docs/release-draft.md`）を追加した
+
+### 変更
+
+- 版を0.1.2へ上げ、タグ付け・GitHub Release・マーケットプレイス公開を行った
+- READMEを日本語正本に統一し、導入案内をマーケットプレイス先行へ合わせた
+- CI・公開・リリースのワークフローをNode.js 24・Python 3.13へ更新した。リリースワークフローはCHANGELOGからリリースノートを生成し、成果物の中身を検証してから公開する形へそろえた
 
 ## [0.1.1] - 2026-12-30
 
