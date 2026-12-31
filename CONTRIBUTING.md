@@ -1,5 +1,7 @@
 # 🤝 コントリビューション
 
+![aurorasauce 説明画像：オーロラ色の鍋と幾何学図形](assets/aurorasauce-docs.jpg)
+
 [日本語](CONTRIBUTING.md) | [English](CONTRIBUTING.en.md)
 
 Aurora Sauce Language VS Code拡張への関心をありがとうございます。日本語版が正本です。

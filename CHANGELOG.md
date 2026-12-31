@@ -8,6 +8,7 @@ Aurora Sauce Language VS Code拡張の主な変更を記録します。
 
 ## [Unreleased]
 
+- docs・CONTRIBUTING・SECURITY等へ説明画像と流れ図を追加しました。
 - READMEへ生成バナー画像を追加しました。
 
 ### 追加

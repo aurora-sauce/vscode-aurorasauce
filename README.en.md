@@ -2,6 +2,8 @@
 
 # 🍅 Aurora Sauce Language for VS Code
 
+![aurorasauce illustration: aurora-colored pot with geometric shapes](assets/aurorasauce-docs.jpg)
+
 [日本語](README.md) | [English](README.en.md)
 
 Editor support for Aurora Sauce Language (`.asl`):

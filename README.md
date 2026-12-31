@@ -2,6 +2,8 @@
 
 # 🍅 Aurora Sauce Language for VS Code
 
+![aurorasauce の流れ図：材料、レシピ、味見、仕上げる](assets/aurorasauce-flow.jpg)
+
 [日本語](README.md) | [English](README.en.md)
 
 Aurora Sauce Language（`.asl`）のエディタ支援です。

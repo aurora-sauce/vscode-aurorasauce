@@ -1,5 +1,7 @@
 # 🤝 Contributing
 
+![aurorasauce illustration: aurora-colored pot with geometric shapes](assets/aurorasauce-docs.jpg)
+
 [日本語](CONTRIBUTING.md) | [English](CONTRIBUTING.en.md)
 
 Thank you for your interest in aurora-sauce/vscode-aurorasauce. The Japanese version is canonical.
