@@ -3,6 +3,9 @@ name: Publish VS Code extension
 
 on:
   workflow_dispatch:
+  # 💡 タグpushでも公開し、リリースとマーケットプレイス公開をそろえる
+  push:
+    tags: ["v*"]
 
 permissions:
   contents: read

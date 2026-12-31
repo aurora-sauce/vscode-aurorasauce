@@ -29,7 +29,7 @@ VS Codeマーケットプレイスで「Aurora Sauce Language」を検索して�
 ### VSIX から入れる
 
 このリポジトリの [GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases) から
-`aurorasauce-vscode-0.1.2.vsix` を取得し、
+`aurorasauce-vscode-0.1.3.vsix` を取得し、
 VS Code の「拡張機能: VSIX からインストール...」で選んでください。
 
 ## 🚀 公開について

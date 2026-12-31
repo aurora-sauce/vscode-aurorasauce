@@ -29,7 +29,7 @@ Install from the Visual Studio Code Marketplace: search for "Aurora Sauce Langua
 
 ### Install from a VSIX
 
-Download `aurorasauce-vscode-0.1.2.vsix` from this repository's
+Download `aurorasauce-vscode-0.1.3.vsix` from this repository's
 [GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases),
 then run **Extensions: Install from VSIX...** in VS Code and pick
 the file.

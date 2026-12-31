@@ -2,7 +2,7 @@
   "name": "aurorasauce",
   "displayName": "Aurora Sauce Language",
   "description": "Aurora Sauce Language (.asl) support: highlighting, snippets, completion, diagnostics and formatting",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "i-mabu",
   "icon": "images/icon.png",
   "license": "Apache-2.0",
