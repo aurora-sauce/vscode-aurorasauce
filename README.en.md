@@ -19,7 +19,11 @@ Other editors can use the language server instead: `asl lsp`
 (diagnostics, completion, hover, formatting and document symbols over
 stdio; it never connects to Discord and reads no secrets).
 
-## 📦 Install from a VSIX
+## 📦 Install
+
+Install from the Visual Studio Code Marketplace: search for "Aurora Sauce Language" in the Extensions view, or open the [Marketplace page](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce).
+
+### Install from a VSIX
 
 Download `aurorasauce-vscode-0.1.1.vsix` from this repository's
 [GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases),

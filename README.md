@@ -18,7 +18,11 @@ Aurora Sauce Language（`.asl`）のエディタ支援です。
 ホバー・整形・ドキュメントシンボルを標準入出力で受け渡します。
 Discord へは接続せず、秘密値も読み書きしません）。
 
-## 📦 VSIX から入れる
+## 📦 導入
+
+VS Codeマーケットプレイスで「Aurora Sauce Language」を検索して導入できます（[Marketplaceページ](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce)）。
+
+### VSIX から入れる
 
 このリポジトリの [GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases) から
 `aurorasauce-vscode-0.1.1.vsix` を取得し、

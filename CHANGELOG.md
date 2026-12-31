@@ -5,6 +5,19 @@ The format follows Keep a Changelog and Semantic Versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Marketplace metadata parity with the SabaLang extension: `qna`,
+  `galleryBanner`, `preview`, and the `Linters` category
+  (diagnostics via `asl check`).
+
+### Added
+
+- Real extension tests (`test/extension.test.js`): package
+  references, grammar/snippet JSON, `formatText`, and
+  `definedNames`. `npm test` runs them after the syntax check.
+- README (English/Japanese) now leads with Marketplace install.
+
 ### Changed
 
 - 📌 READMEを日本語正本に統一した（日本語を `README.md`、英語を `README.en.md` とし、相互リンクと参照を更新）。
