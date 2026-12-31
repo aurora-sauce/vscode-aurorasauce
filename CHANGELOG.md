@@ -1,26 +1,24 @@
-# Changelog
+# 📝 更新履歴
 
-All notable changes to Aurora Sauce Language VS Code extension are documented here.
-The format follows Keep a Changelog and Semantic Versioning.
+[日本語](CHANGELOG.md) | [English](CHANGELOG.en.md)
+
+Aurora Sauce Language VS Code拡張の主な変更を記録します。
+形式はKeep a Changelog、版はSemantic Versioningに従います。
+日本語版が正本です。
 
 ## [Unreleased]
 
-### Added
+### 追加
 
-- Marketplace metadata parity with the SabaLang extension: `qna`,
-  `galleryBanner`, `preview`, and the `Linters` category
-  (diagnostics via `asl check`).
+- 拡張の実テスト（`test/extension.test.js`）を追加した（package.jsonの参照先、文法・スニペットJSON、`formatText`、`definedNames`）
+- マーケットプレイス用メタデータをそろえた（`qna`、`galleryBanner`、`preview`、`Linters` カテゴリ）
+- CONTRIBUTING・SECURITY（日本語正本・英語版）、相対リンク切れ検査、リリース準備の下書き（`docs/release-draft.md`）を追加した
 
-### Added
+### 変更
 
-- Real extension tests (`test/extension.test.js`): package
-  references, grammar/snippet JSON, `formatText`, and
-  `definedNames`. `npm test` runs them after the syntax check.
-- README (English/Japanese) now leads with Marketplace install.
-
-### Changed
-
-- 📌 READMEを日本語正本に統一した（日本語を `README.md`、英語を `README.en.md` とし、相互リンクと参照を更新）。
+- 次回パッチ版の候補として版を0.1.2へ上げた（タグ付け・リリース・マーケットプレイス公開は未実施）
+- READMEを日本語正本に統一し、導入案内をマーケットプレイス先行へ合わせた
+- CI・公開・リリースのワークフローをNode.js 24・Python 3.13へ更新した。リリースワークフローはCHANGELOGからリリースノートを生成し、成果物の中身を検証してから公開する形へそろえた
 
 ## [0.1.1] - 2026-12-30
 

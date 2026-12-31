@@ -19,7 +19,7 @@ for (const relative of [
   pkg.contributes.grammars[0].path,
   pkg.contributes.snippets[0].path,
   "README.md",
-  "README.ja.md",
+  "README.en.md",
   "CHANGELOG.md",
   "LICENSE",
 ]) {

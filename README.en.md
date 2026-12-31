@@ -25,7 +25,7 @@ Install from the Visual Studio Code Marketplace: search for "Aurora Sauce Langua
 
 ### Install from a VSIX
 
-Download `aurorasauce-vscode-0.1.1.vsix` from this repository's
+Download `aurorasauce-vscode-0.1.2.vsix` from this repository's
 [GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases),
 then run **Extensions: Install from VSIX...** in VS Code and pick
 the file.
@@ -37,3 +37,9 @@ Marketplace publishing uses GitHub Actions Trusted Publishing
 token is needed once the policy is registered on the Marketplace
 side. See [PUBLISHING.md](https://github.com/aurora-sauce/aurorasauce/blob/main/PUBLISHING.md)
 in the core repository for the checklist.
+
+## 📚 Documentation
+
+- [Contributing](CONTRIBUTING.en.md) / [Security](SECURITY.en.md)
+- [Changelog](CHANGELOG.en.md)
+- [Release preparation draft](docs/release-draft.en.md)

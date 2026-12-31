@@ -27,11 +27,11 @@ jobs:
       - name: 🟢 Node セットアップ
         uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "24"
       - name: 🐍 Python セットアップ
         uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       # 💡 タグとpackage.jsonの版が食い違ったら止める
       - name: 🔍 版とタグの一致検査
         env:
@@ -52,10 +52,57 @@ jobs:
           mkdir -p dist
           npx --yes @vscode/vsce@^4 package --out "dist/aurorasauce-vscode-$(node -p "require('./package.json').version").vsix"
           cd dist && sha256sum *.vsix > SHA256SUMS && cat SHA256SUMS
+      # 💡 成果物の中身が欠けていたら公開前に止める
+      - name: 🔍 成果物の検証
+        run: |
+          python - <<'PY'
+          import glob, zipfile
+          vsixes = glob.glob("dist/*.vsix")
+          assert len(vsixes) == 1, vsixes
+          names = zipfile.ZipFile(vsixes[0]).namelist()
+          for needed in ("extension.vsixmanifest",
+                         "extension/package.json",
+                         "extension/extension.js"):
+              assert needed in names, needed
+          print("artifacts ok:", vsixes[0])
+          PY
+      # 📝 本文はMisskey形式（Note / General / Verification / Assets）
+      - name: 📝 リリースノート生成
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import os, pathlib, re
+          tag = os.environ["TAG"]
+          version = tag.lstrip("v")
+          text = pathlib.Path("CHANGELOG.md").read_text(encoding="utf-8")
+          match = re.search(
+              rf"^## \[?v?{re.escape(version)}\]?\b.*?(?=^## |\Z)",
+              text, re.M | re.S)
+          section = match.group(0).strip() if match else ""
+          assert section, f"CHANGELOG.md に {tag} の節がありません"
+          body = re.sub(r"^## .*\n", "", section, count=1).strip()
+          notes = (
+              "### Note\n\n"
+              "- Enhance: VS Code拡張のリリースです。マーケットプレイスからも導入できます\n\n"
+              "### General\n\n" + body + "\n\n"
+              "### Verification\n\n"
+              "- Enhance: リリース作成時に拡張テストとVSIX作成、中身とSHA256SUMSの検証を実行しています\n\n"
+              "### Assets\n\n"
+              "- VS Code拡張VSIX（`aurorasauce-vscode-" + version + ".vsix`）\n"
+              "- `SHA256SUMS`\n")
+          pathlib.Path("release-notes.md").write_text(notes, encoding="utf-8")
+          PY
+          cat release-notes.md
       - name: 🚀 GitHub Releaseを作成
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
+        # 💡 途中失敗後の再実行でも通るよう、既存リリースへは上書き添付する
         run: |
-          gh release create "$TAG" dist/*.vsix dist/SHA256SUMS \
-            --title "$TAG" --generate-notes
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.vsix dist/SHA256SUMS --clobber
+            gh release edit "$TAG" --title "$TAG" --notes-file release-notes.md
+          else
+            gh release create "$TAG" dist/*.vsix dist/SHA256SUMS --title "$TAG" --notes-file release-notes.md
+          fi
