@@ -15,7 +15,7 @@ FILES = (
     "syntaxes/aurorasauce.tmLanguage.json",
     "snippets/aurorasauce.json",
     "README.md",
-    "README.ja.md",
+    "README.en.md",
     "images/icon.png",
 )
 
