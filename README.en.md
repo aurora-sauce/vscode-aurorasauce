@@ -1,3 +1,5 @@
+![aurorasauce banner: a bowl of sauce with aurora-colored steam and tomatoes](assets/aurorasauce-banner.jpg)
+
 # 🍅 Aurora Sauce Language for VS Code
 
 [日本語](README.md) | [English](README.en.md)

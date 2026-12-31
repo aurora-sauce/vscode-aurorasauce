@@ -8,6 +8,8 @@ Aurora Sauce Language VS Code拡張の主な変更を記録します。
 
 ## [Unreleased]
 
+- READMEへ生成バナー画像を追加しました。
+
 ### 追加
 
 - 拡張の実テスト（`test/extension.test.js`）を追加した（package.jsonの参照先、文法・スニペットJSON、`formatText`、`definedNames`）
