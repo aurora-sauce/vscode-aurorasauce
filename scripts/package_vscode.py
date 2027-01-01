@@ -1,4 +1,7 @@
-"""📦 VS Code 拡張を VSIX に固める（依存パッケージなし）。"""
+"""📦 VS Code 拡張を VSIX に固める（オフライン用フォールバック、依存パッケージなし）。
+
+Marketplace 公開用の正式パッケージには `npm run package`（`@vscode/vsce`）を使ってください。
+"""
 
 import json
 import zipfile
@@ -15,14 +18,19 @@ FILES = (
     "syntaxes/aurorasauce.tmLanguage.json",
     "snippets/aurorasauce.json",
     "README.md",
-    "README.en.md",
+    "CHANGELOG.md",
     "images/icon.png",
+    "assets/aurorasauce-banner.jpg",
+    "assets/aurorasauce-docs.jpg",
+    "assets/aurorasauce-flow.jpg",
 )
 
 
 def package(output: Path) -> Path:
     """📦 拡張フォルダを VSIX（zip）として書き出す。"""
     manifest = json.loads((EXTENSION / "package.json").read_text("utf-8"))
+    tags = ",".join(manifest.get("keywords", []))
+    categories = ",".join(manifest.get("categories", []))
     content_types = (
         '<?xml version="1.0" encoding="utf-8"?>'
         '<Types xmlns="http://schemas.openxmlformats.org/package/2006/'
@@ -31,6 +39,7 @@ def package(output: Path) -> Path:
         '<Default Extension="js" ContentType="application/javascript"/>'
         '<Default Extension="md" ContentType="text/markdown"/>'
         '<Default Extension="png" ContentType="image/png"/>'
+        '<Default Extension="jpg" ContentType="image/jpeg"/>'
         '<Default Extension="vsixmanifest" ContentType="text/xml"/>'
         "</Types>"
     )
@@ -44,8 +53,8 @@ def package(output: Path) -> Path:
         f'Publisher="{manifest["publisher"]}"/>'
         f"<DisplayName>{manifest['displayName']}</DisplayName>"
         f"<Description>{manifest['description']}</Description>"
-        "<Tags>aurorasauce,asl,programming-language,learning</Tags>"
-        "<Categories>Programming Languages,Snippets,Formatters</Categories>"
+        f"<Tags>{tags}</Tags>"
+        f"<Categories>{categories}</Categories>"
         "<GalleryFlags>Public</GalleryFlags>"
         "<Properties>"
         '<Property Id="Microsoft.VisualStudio.Code.Engine" '
@@ -59,6 +68,8 @@ def package(output: Path) -> Path:
         'Path="extension/package.json" Addressable="true"/>'
         '<Asset Type="Microsoft.VisualStudio.Services.Content.Details" '
         'Path="extension/README.md" Addressable="true"/>'
+        '<Asset Type="Microsoft.VisualStudio.Services.Content.Changelog" '
+        'Path="extension/CHANGELOG.md" Addressable="true"/>'
         '<Asset Type="Microsoft.VisualStudio.Services.Icons.Default" '
         'Path="extension/images/icon.png" Addressable="true"/></Assets>'
         "</PackageManifest>"
@@ -76,9 +87,10 @@ def package(output: Path) -> Path:
 if __name__ == "__main__":
     import sys
 
+    version = json.loads((EXTENSION / "package.json").read_text("utf-8"))["version"]
     target = (
         Path(sys.argv[1])
         if len(sys.argv) > 1
-        else ROOT / "dist" / f"aurorasauce-vscode-{json.loads((EXTENSION / 'package.json').read_text('utf-8'))['version']}.vsix"
+        else ROOT / "dist" / f"aurorasauce-vscode-{version}.vsix"
     )
     print(package(target))

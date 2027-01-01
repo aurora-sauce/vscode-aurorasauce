@@ -1,0 +1,34 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ASL Extension: Verify (lint + json + links + test)",
+      "type": "npm",
+      "script": "verify",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "ASL Extension: Test",
+      "type": "npm",
+      "script": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "ASL Extension: Check Relative Links",
+      "type": "npm",
+      "script": "check:links",
+      "problemMatcher": []
+    },
+    {
+      "label": "ASL Extension: Package VSIX",
+      "type": "npm",
+      "script": "package",
+      "group": "build",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -7,6 +7,7 @@ test/**
 **/*.map
 *.vsix
 .editorconfig
+.gitattributes
 .gitignore
 release-notes.md
 docs/**

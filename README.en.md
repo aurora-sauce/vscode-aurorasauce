@@ -6,44 +6,124 @@
 
 [日本語](README.md) | [English](README.en.md)
 
-Editor support for Aurora Sauce Language (`.asl`):
+Lightweight, zero-dependency VS Code support for Aurora Sauce Language (`.asl`), covering highlighting, snippets, completion, hover, diagnostics, formatting, and running scripts.
 
-- Syntax highlighting, bracket matching and auto-closing pairs
-- Snippets for `say` / `add` / `recipe` / `if` / `repeat` / `while` /
-  `try` / `ask`
-- Completion for keywords, names defined in the file, and common
-  built-ins
-- Hover descriptions for keywords and defined names
-- Diagnostics by running `asl check` (set `aurorasauce.aslPath` if the
-  `asl` command is not on your PATH)
-- Document formatting (same indentation rules as `asl format`) and
-  document symbols for recipes and variables
+| Item | Value |
+|---|---|
+| Extension ID | `i-mabu.aurorasauce` |
+| Version | `0.1.3` (core reference: `aurora-sauce/aurorasauce` `v2.71.0`) |
+| File extension | `.asl` (language ID: `aurorasauce`) |
+| VS Code engine | `^1.85.0` |
+| License | Apache-2.0 |
+| Distribution | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce) / [GitHub Releases](https://github.com/aurora-sauce/vscode-aurorasauce/releases) |
 
-Other editors can use the language server instead: `asl lsp`
-(diagnostics, completion, hover, formatting and document symbols over
-stdio; it never connects to Discord and reads no secrets).
+## ✨ Features
+
+| Feature | Summary | Notes |
+|---|---|---|
+| Syntax highlighting | Comments, strings, declaration keywords (`add` / `recipe`), control keywords, operators, numbers, curated built-ins, calls, punctuation, and variables | Covers all 16 keywords and 128 curated built-ins |
+| Brackets & formatting | Auto-closing pairs, smart Enter block indentation, and 2-space brace formatting matching `asl format` | Ignores braces inside strings and `#` comments |
+| Snippets | 16 templates including `say`, `add`, `recipe`, `if`, `repeat`, `while`, `try`, `ask`, and more | See the snippet table below |
+| Completion | All 16 keywords, deduplicated file-local definitions, and 128 curated built-ins with arity and descriptions | Zero-arg built-ins (e.g. `today`) insert `()` |
+| Hover docs | Explanations for keywords, defined recipes/variables, and curated built-ins (with arity) | Ignores fake declarations in comments/strings |
+| Diagnostics | Live syntax checking via `asl check` (on open, edit debounce, save, and config change) | Toggle with `aurorasauce.enableDiagnostics` |
+| Outline | Document symbols for `recipe` and `add` declarations | Exact identifier selection range |
+| Run command | Execute the active `.asl` file via a VS Code task (`asl run`) | Editor title play button or Command Palette |
+
+### Quick example (`.asl`)
+
+```asl
+# 🍅 Sample recipe and built-ins
+add flour = 200;
+add eggs = 2;
+
+recipe pancake(flour, eggs) {
+  add total = flour + eggs * 50;
+  if total > 250 {
+    say format("Plenty of batter ({}g)", total);
+  } else {
+    say "A little batter";
+  }
+  serve total;
+}
+
+say pancake(flour, eggs);
+say today();
+```
+
+## 🧩 Snippets
+
+| Prefix | Expansion overview | Description |
+|---|---|---|
+| `say` | `say $1;` | Print a value |
+| `add` | `add name = value;` | Define a variable |
+| `recipe` | `recipe name(args) { ... serve value; }` | Define a recipe (function) |
+| `serve` | `serve value;` | Return a value from a recipe |
+| `if` | `if condition { ... } else { ... }` | Conditional branch with `else` |
+| `ifonly` | `if condition { ... }` | Conditional branch without `else` |
+| `repeat` | `repeat 3 { ... }` | Fixed-count loop |
+| `while` | `while condition { ... }` | Condition loop |
+| `loop` | `add i = 0; while i < count { ... i = i + 1; }` | Counter-based `while` loop |
+| `try` | `try { ... } rescue error { ... }` | Catch runtime errors |
+| `ask` | `add answer = ask "question";` | Read user input as text |
+| `import` | `import "recipes.asl";` | Import another `.asl` file |
+| `list` | `add items = [1, 2, 3];` | Define a list |
+| `dict` | `add map = {"key": value};` | Define a dictionary |
+| `env` | `add value = env("NAME", "default");` | Read an env var with default |
+| `jsonfile` | `add data = parse_json(read_file("data.json"));` | Read and parse a JSON file |
+
+## ⚙️ Settings & Commands
+
+| Kind | Name | Default | Description |
+|---|---|---|---|
+| Setting | `aurorasauce.aslPath` | `"asl"` | Path to the `asl` command used by `asl check` and `asl run` |
+| Setting | `aurorasauce.enableDiagnostics` | `true` | Enable or disable live diagnostics via `asl check` |
+| Command | `Aurora Sauce: Run Current File` (`aurorasauce.runFile`) | — | Run the active `.asl` file without shell interpolation |
 
 ## 📦 Install
 
-Install from the Visual Studio Code Marketplace: search for "Aurora Sauce Language" in the Extensions view, or open the [Marketplace page](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce).
+| Method | Best for | How to install |
+|---|---|---|
+| Marketplace (recommended) | Everyday use & auto-updates | Search for "Aurora Sauce Language" in Extensions, or open the [Marketplace page](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce) |
+| VSIX file | Offline / pinned version | Download `aurorasauce-vscode-0.1.3.vsix` from [GitHub Releases](https://github.com/aurora-sauce/vscode-aurorasauce/releases) and choose **Extensions: Install from VSIX...** |
 
-### Install from a VSIX
+### Other editors
 
-Download `aurorasauce-vscode-0.1.3.vsix` from this repository's
-[GitHub Release](https://github.com/aurora-sauce/vscode-aurorasauce/releases),
-then run **Extensions: Install from VSIX...** in VS Code and pick
-the file.
+| Option | Capabilities | Notes |
+|---|---|---|
+| Language server `asl lsp` | Diagnostics, completion, hover, formatting, document symbols | Communicates over stdio; no Discord connection or secret access |
 
-## 🚀 Publishing
+## 🛠️ Development & Verification
 
-Marketplace publishing uses GitHub Actions Trusted Publishing
-(OIDC) via the `publish-vscode.yml` workflow, so no personal access
-token is needed once the policy is registered on the Marketplace
-side. See [PUBLISHING.md](https://github.com/aurora-sauce/aurorasauce/blob/main/PUBLISHING.md)
-in the core repository for the checklist.
+`.vscode/` provides a debug launch profile (`F5` opens `test/fixtures/sample.asl` in the Extension Development Host), recommended extensions, tasks, and editor formatting defaults.
+
+| Command | Purpose |
+|---|---|
+| `npm run verify` | Run syntax check, JSON validation, relative-link check, and tests (matches CI) |
+| `npm test` | Syntax-check `extension.js` and run `test/extension.test.js` |
+| `npm run check:syntax` | Syntax-check `extension.js`, tests, and scripts |
+| `npm run check:json` | Validate all JSON files in the repository |
+| `npm run check:links` | Check relative links in Markdown and HTML (`scripts/check_links.py`) |
+| `npm run package` | Build `dist/aurorasauce-vscode-<version>.vsix` with `@vscode/vsce` |
+
+For offline local packaging only, `python3 scripts/package_vscode.py` is available as a fallback; always use `npm run package` for Marketplace publishing.
+
+## 🚀 CI & Publishing
+
+| Workflow | Trigger | Role |
+|---|---|---|
+| `.github/workflows/ci.yml` | `main` push / PR / manual | Runs `npm run verify`, packages VSIX, and inspects contents (required check: `check`) |
+| `.github/workflows/release.yml` | Tag push (`v*`) | Checks tag/version match, tests, builds VSIX + `SHA256SUMS`, creates GitHub Release |
+| `.github/workflows/publish-vscode.yml` | Tag push (`v*`) / manual | Publishes to Marketplace via Trusted Publishing (OIDC, no PAT needed) |
+
+See [PUBLISHING.md](https://github.com/aurora-sauce/aurorasauce/blob/main/PUBLISHING.md) in the core repository for the publishing checklist.
 
 ## 📚 Documentation
 
-- [Contributing](CONTRIBUTING.en.md) / [Security](SECURITY.en.md)
-- [Changelog](CHANGELOG.en.md)
-- [Release preparation draft](docs/release-draft.en.md)
+| Document | Contents |
+|---|---|
+| [CONTRIBUTING.en.md](CONTRIBUTING.en.md) ([日本語](CONTRIBUTING.md)) | Contribution workflow, verification steps, doc conventions |
+| [SECURITY.en.md](SECURITY.en.md) ([日本語](SECURITY.md)) | Vulnerability reporting and scope |
+| [CHANGELOG.en.md](CHANGELOG.en.md) ([日本語](CHANGELOG.md)) | Release history (Japanese is canonical) |
+| [docs/release-draft.en.md](docs/release-draft.en.md) ([日本語](docs/release-draft.md)) | Draft notes for the next release |
+| [LICENSE](LICENSE) | Apache License 2.0 |

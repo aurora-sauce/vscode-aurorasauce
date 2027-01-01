@@ -2,3 +2,8 @@ dist/
 *.vsix
 node_modules/
 .DS_Store
+*.log
+.venv/
+__pycache__/
+*.pyc
+coverage/
