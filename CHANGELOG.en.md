@@ -6,6 +6,10 @@ The Japanese [CHANGELOG.md](CHANGELOG.md) is canonical for the Aurora Sauce Lang
 
 ## [Unreleased]
 
+### Changed
+
+- Updated the latest published core reference in `README.md` and `README.en.md` from `v2.71.0` to `v2.71.3` (noting the keyword/built-in catalog was verified against `v2.71.0`; extension version remains `0.1.4` because no extension code changed).
+
 ## [0.1.4] - 2027-01-01
 
 ### Added
