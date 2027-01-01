@@ -11,7 +11,7 @@ Lightweight, zero-dependency VS Code support for Aurora Sauce Language (`.asl`),
 | Item | Value |
 |---|---|
 | Extension ID | `i-mabu.aurorasauce` |
-| Version | `0.1.4` (core reference: `aurora-sauce/aurorasauce` `v2.71.0`) |
+| Version | `0.1.4` (latest published core: `aurora-sauce/aurorasauce` `v2.71.3`; keyword/built-in catalog verified against `v2.71.0`) |
 | File extension | `.asl` (language ID: `aurorasauce`) |
 | VS Code engine | `^1.85.0` |
 | License | Apache-2.0 |

@@ -11,7 +11,7 @@ Aurora Sauce Language（`.asl`）向けの VS Code 拡張です。依存パッ�
 | 項目 | 内容 |
 |---|---|
 | 拡張 ID | `i-mabu.aurorasauce` |
-| 現在のバージョン | `0.1.4`（本体リファレンス: `aurora-sauce/aurorasauce` `v2.71.0`） |
+| 現在のバージョン | `0.1.4`（最新公開本体: `aurora-sauce/aurorasauce` `v2.71.3`。補完・予約語リストの基準は `v2.71.0` で検証済み） |
 | 対象拡張子 | `.asl`（言語 ID: `aurorasauce`） |
 | 対応 VS Code | `^1.85.0` |
 | ライセンス | Apache-2.0 |
