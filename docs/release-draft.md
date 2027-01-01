@@ -7,7 +7,7 @@ Aurora Sauce Language VS Code 拡張の次回リリース準備の下書きで�
 
 | 項目 | 内容 |
 |---|---|
-| 対象版（候補） | `v0.1.4`（現行公開版: `v0.1.3`） |
+| 対象版（候補） | `v0.1.5`（現行公開版: `v0.1.4`） |
 | 変更内容の正本 | [CHANGELOG.md](../CHANGELOG.md) の `[Unreleased]` |
 | GitHub Release | タグ `v*` の push で `release.yml` が自動作成（VSIX + `SHA256SUMS`） |
 | Marketplace 公開 | タグ `v*` の push または手動実行で `publish-vscode.yml` が OIDC 公開 |

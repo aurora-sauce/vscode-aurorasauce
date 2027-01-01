@@ -12,8 +12,35 @@ const root = path.join(__dirname, "..");
 const pkg = JSON.parse(
   fs.readFileSync(path.join(root, "package.json"), "utf8"));
 assert.strictEqual(pkg.name, "aurorasauce");
+assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
+for (const readme of ["README.md", "README.en.md"]) {
+  const text = fs.readFileSync(path.join(root, readme), "utf8");
+  assert.ok(text.includes(`\`${pkg.version}\``), `${readme} version should match package.json`);
+  assert.ok(text.includes(`aurorasauce-vscode-${pkg.version}.vsix`), `${readme} VSIX name should match package.json`);
+}
+for (const securityDoc of ["SECURITY.md", "SECURITY.en.md"]) {
+  const text = fs.readFileSync(path.join(root, securityDoc), "utf8");
+  assert.ok(
+    text.includes("https://github.com/aurora-sauce/aurorasauce/security/advisories/new"),
+    `${securityDoc} should link to the enabled private reporting form`,
+  );
+  assert.ok(text.includes("aurora-sauce/vscode-aurorasauce"));
+}
 assert.ok(pkg.engines && pkg.engines.vscode);
 assert.ok(pkg.contributes.languages[0].extensions.includes(".asl"));
+assert.ok(!pkg.dependencies, "the extension should not add runtime dependencies");
+for (const grammar of pkg.contributes.grammars) {
+  assert.ok(fs.existsSync(path.join(root, grammar.path)), `missing grammar: ${grammar.path}`);
+  assert.strictEqual(grammar.language, pkg.contributes.languages[0].id);
+  assert.strictEqual(
+    JSON.parse(fs.readFileSync(path.join(root, grammar.path), "utf8")).scopeName,
+    grammar.scopeName,
+  );
+}
+for (const snippet of pkg.contributes.snippets) {
+  assert.ok(fs.existsSync(path.join(root, snippet.path)), `missing snippets: ${snippet.path}`);
+  assert.strictEqual(snippet.language, pkg.contributes.languages[0].id);
+}
 for (const relative of [
   pkg.main,
   pkg.icon,
@@ -41,7 +68,7 @@ assert.ok(
   pkg.contributes.commands.some((cmd) => cmd.command === "aurorasauce.runFile"),
   "aurorasauce.runFile command should be declared",
 );
-for (const scriptName of ["check:syntax", "check:json", "check:links", "lint", "test", "verify", "package"]) {
+for (const scriptName of ["check:syntax", "check:json", "check:links", "check:vsix", "lint", "test", "verify", "package"]) {
   assert.ok(pkg.scripts[scriptName], `missing npm script: ${scriptName}`);
 }
 

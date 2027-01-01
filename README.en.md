@@ -11,7 +11,7 @@ Lightweight, zero-dependency VS Code support for Aurora Sauce Language (`.asl`),
 | Item | Value |
 |---|---|
 | Extension ID | `i-mabu.aurorasauce` |
-| Version | `0.1.3` (core reference: `aurora-sauce/aurorasauce` `v2.71.0`) |
+| Version | `0.1.4` (core reference: `aurora-sauce/aurorasauce` `v2.71.0`) |
 | File extension | `.asl` (language ID: `aurorasauce`) |
 | VS Code engine | `^1.85.0` |
 | License | Apache-2.0 |
@@ -85,7 +85,7 @@ say today();
 | Method | Best for | How to install |
 |---|---|---|
 | Marketplace (recommended) | Everyday use & auto-updates | Search for "Aurora Sauce Language" in Extensions, or open the [Marketplace page](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce) |
-| VSIX file | Offline / pinned version | Download `aurorasauce-vscode-0.1.3.vsix` from [GitHub Releases](https://github.com/aurora-sauce/vscode-aurorasauce/releases) and choose **Extensions: Install from VSIX...** |
+| VSIX file | Offline / pinned version | Download `aurorasauce-vscode-0.1.4.vsix` from [GitHub Releases](https://github.com/aurora-sauce/vscode-aurorasauce/releases) and choose **Extensions: Install from VSIX...** |
 
 ### Other editors
 
@@ -104,7 +104,8 @@ say today();
 | `npm run check:syntax` | Syntax-check `extension.js`, tests, and scripts |
 | `npm run check:json` | Validate all JSON files in the repository |
 | `npm run check:links` | Check relative links in Markdown and HTML (`scripts/check_links.py`) |
-| `npm run package` | Build `dist/aurorasauce-vscode-<version>.vsix` with `@vscode/vsce` |
+| `npm run package` | Build a VSIX with `@vscode/vsce` and validate its manifest, version, bundled JSON, and required files |
+| `npm run check:vsix` | Validate a generated VSIX manifest, package metadata, grammar/snippets JSON, and bundled files |
 
 For offline local packaging only, `python3 scripts/package_vscode.py` is available as a fallback; always use `npm run package` for Marketplace publishing.
 
