@@ -5,26 +5,119 @@
   "patterns": [
     {"include": "#comment"},
     {"include": "#string"},
+    {"include": "#storage"},
     {"include": "#keyword"},
     {"include": "#constant"},
     {"include": "#number"},
+    {"include": "#operator"},
+    {"include": "#builtin"},
     {"include": "#function"},
+    {"include": "#punctuation"},
     {"include": "#variable"}
   ],
   "repository": {
-    "comment": {"patterns": [{"name": "comment.line.number-sign.asl", "match": "#.*$"}]},
-    "string": {"patterns": [{
-      "name": "string.quoted.double.asl",
-      "begin": "\"", "end": "\"",
-      "patterns": [{"name": "constant.character.escape.asl", "match": "\\\\."}]
-    }]},
-    "keyword": {"patterns": [{
-      "name": "keyword.control.asl",
-      "match": "\\b(say|add|if|else|repeat|while|recipe|serve|ask|try|rescue|break|continue|import)\\b"
-    }]},
-    "constant": {"patterns": [{"name": "constant.language.asl", "match": "\\b(true|false)\\b"}]},
-    "number": {"patterns": [{"name": "constant.numeric.asl", "match": "\\b\\d+(\\.\\d+)?\\b"}]},
-    "function": {"patterns": [{"name": "entity.name.function.asl", "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()"}]},
-    "variable": {"patterns": [{"name": "variable.other.asl", "match": "\\b[A-Za-z_]\\w*\\b"}]}
+    "comment": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.asl",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.asl",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.asl",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "storage": {
+      "patterns": [
+        {
+          "name": "storage.type.asl",
+          "match": "\\b(add|recipe)\\b"
+        }
+      ]
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "name": "keyword.control.asl",
+          "match": "\\b(say|if|else|repeat|while|serve|ask|try|rescue|break|continue|import)\\b"
+        }
+      ]
+    },
+    "constant": {
+      "patterns": [
+        {
+          "name": "constant.language.asl",
+          "match": "\\b(true|false)\\b"
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "name": "constant.numeric.asl",
+          "match": "\\b\\d+(\\.\\d+)?\\b"
+        }
+      ]
+    },
+    "operator": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.asl",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.assignment.asl",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.arithmetic.asl",
+          "match": "[+\\-*/%]"
+        }
+      ]
+    },
+    "builtin": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.asl",
+          "match": "\\b(upper|lower|trim|replace|split_lines|split_words|split|join|contains|starts_with|ends_with|format_date|format|pad_left|pad_right|pad_center|repeat_text|reverse|count_by|count|push|pop|keys|values|has_env|has|remove|sort_by|sort|unique|union|intersection|difference|symmetric_difference|tally|group_by|index_of|sum|average|median|merge_dicts|get_or|pick|omit|abs|min|max|round|floor|ceil|sqrt|sin|cos|tan|asin|acos|atan2|atan|hypot|degrees|radians|exp|log10|log|pi|e|clamp|random_choice|random_sample|random_shuffle|random|seed|type_of|text|number|is_number|is_text|is_boolean|is_list|is_dict|is_integer|is_decimal|is_weekend|is_leap_year|today|now|datetime|date|add_days|add_hours|add_minutes|add_seconds|days_between|seconds_between|year|month|day|weekday|args|env|wait|read_file|write_file|append_file|file_exists|folder_exists|list_files|read_lines|write_lines|join_path|path_name|path_folder|path_extension|path_stem|parse_json|to_json_pretty|to_json|parse_csv|to_csv|pattern_matches|pattern_full_matches|pattern_find_all|pattern_find|pattern_replace|pattern_split|hash_sha256|encode_base64|decode_base64)\\b(?=\\s*\\()"
+        }
+      ]
+    },
+    "function": {
+      "patterns": [
+        {
+          "name": "entity.name.function.asl",
+          "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.separator.asl",
+          "match": "[,;:]"
+        }
+      ]
+    },
+    "variable": {
+      "patterns": [
+        {
+          "name": "variable.other.asl",
+          "match": "\\b[A-Za-z_]\\w*\\b"
+        }
+      ]
+    }
   }
 }

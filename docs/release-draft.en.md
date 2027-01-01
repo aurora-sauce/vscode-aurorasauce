@@ -2,8 +2,11 @@
 
 [日本語](release-draft.md) | [English](release-draft.en.md)
 
-Draft release preparation for Aurora Sauce Language VS Code拡張 (v0.1.2（候補）). The Japanese
-[release-draft.md](release-draft.md) is canonical. This draft is not
-a publication: tagging, releasing, Marketplace publishing, and
-production deployment happen separately after approval. The change
-list lives in [CHANGELOG.md](../CHANGELOG.md) under `[Unreleased]`.
+Draft release preparation for the next Aurora Sauce Language VS Code extension release. The Japanese [release-draft.md](release-draft.md) is canonical. This draft is not a publication: tagging, GitHub Releases, and Marketplace publishing happen separately after approval.
+
+| Item | Value |
+|---|---|
+| Target version (candidate) | `v0.1.4` (current: `v0.1.3`) |
+| Change list (canonical) | `[Unreleased]` in [CHANGELOG.md](../CHANGELOG.md) |
+| GitHub Release | Pushing a `v*` tag runs `release.yml` (VSIX + `SHA256SUMS`) |
+| Marketplace publish | Pushing a `v*` tag or manual dispatch runs `publish-vscode.yml` (OIDC) |

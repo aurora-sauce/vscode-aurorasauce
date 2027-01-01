@@ -28,13 +28,30 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      # 💡 拡張のテストとVSIX作成を確認する
-      - name: Test extension
-        run: npm test
-      - name: Build VSIX
+      # 💡 構文・JSON・相対リンク検査・拡張テストを一括実行する
+      - name: Verify extension
+        run: npm run verify
+      # 📦 VSIX を生成し、必須ファイルが欠けていないか検証する
+      - name: Build and inspect VSIX
         run: |
-          mkdir -p dist
-          npx --yes @vscode/vsce@^4 package --out "dist/aurorasauce-vscode-$(node -p "require('./package.json').version").vsix"
+          npm run package
           ls -l dist/*.vsix
-      - name: Check relative links
-        run: python3 scripts/check_links.py
+          python3 - <<'PY'
+          import glob, zipfile
+          vsixes = glob.glob("dist/*.vsix")
+          assert len(vsixes) == 1, vsixes
+          names = set(zipfile.ZipFile(vsixes[0]).namelist())
+          required = (
+              "extension.vsixmanifest",
+              "extension/package.json",
+              "extension/extension.js",
+              "extension/language-configuration.json",
+              "extension/syntaxes/aurorasauce.tmLanguage.json",
+              "extension/snippets/aurorasauce.json",
+              "extension/images/icon.png",
+              "extension/assets/aurorasauce-banner.jpg",
+          )
+          missing = [item for item in required if item not in names]
+          assert not missing, f"missing in VSIX: {missing}"
+          print("VSIX contents ok:", vsixes[0])
+          PY
