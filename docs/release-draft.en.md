@@ -6,7 +6,7 @@ Draft release preparation for the next Aurora Sauce Language VS Code extension r
 
 | Item | Value |
 |---|---|
-| Target version (candidate) | `v0.1.4` (current: `v0.1.3`) |
+| Target version (candidate) | `v0.1.5` (current: `v0.1.4`) |
 | Change list (canonical) | `[Unreleased]` in [CHANGELOG.md](../CHANGELOG.md) |
 | GitHub Release | Pushing a `v*` tag runs `release.yml` (VSIX + `SHA256SUMS`) |
 | Marketplace publish | Pushing a `v*` tag or manual dispatch runs `publish-vscode.yml` (OIDC) |

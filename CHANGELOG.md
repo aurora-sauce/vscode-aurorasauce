@@ -8,29 +8,27 @@ Aurora Sauce Language VS Code 拡張の主な変更を記録します。
 
 ## [Unreleased]
 
+## [0.1.4] - 2027-01-01
+
 ### 追加
 
-- 本体 `aurorasauce` `v2.71.0` と照合した主要組み込み 128 個の補完・ホバー説明（引数仕様・日本語説明付き、引数 0 個の関数は `()` を自動挿入）
-- `aurorasauce.runFile` コマンドとエディタ右上の再生ボタン（`ProcessExecution` タスクでシェル解釈なしに `asl run` を実行）
-- `aurorasauce.enableDiagnostics` 設定（診断の有効 / 無効を切替可能）
-- TextMate 文法の宣言語（`add` / `recipe`）、演算子、区切り記号、主要組み込み関数のハイライト
-- スニペットを 8 種類から 16 種類へ拡充（`serve` / `ifonly` / `loop` / `import` / `list` / `dict` / `env` / `jsonfile` を追加）
-- `.vscode/` 開発設定（`launch.json` / `tasks.json` / `settings.json` / `extensions.json`）、`.gitattributes`、検証用フィクスチャ `test/fixtures/sample.asl`
-- `scripts/check_json.js`・`scripts/build_vsix.js` と `npm run verify` / `lint` / `check:*` / `package` スクリプト
-- テスト拡充（文法・全 16 予約語・組み込みメタデータ・スニペット・フォーマッタ・コメント/文字列除外・`parseDiagnostic`・`activate()` モック結合テスト）
+- 公開済み本体 `aurorasauce` `v2.71.0` に合わせ、主要組み込み 128 個の補完・ホバー説明（引数仕様・日本語説明付き、引数 0 個は `()` を自動挿入）を追加
+- `aurorasauce.runFile` コマンド（エディタ右上の再生ボタン、`ProcessExecution` タスクでシェル解釈なしに `asl run` を実行）と `aurorasauce.enableDiagnostics` 設定を追加
+- TextMate 文法を拡張し、全 16 予約語、宣言語 `add` / `recipe`、演算子、区切り記号、主要組み込み関数をハイライト
+- スニペットを 8 種類から 16 種類へ拡充（`serve` / `ifonly` / `loop` / `import` / `list` / `dict` / `env` / `jsonfile`）。言語設定にコメント・文字列を考慮するインデント・改行ルールを追加
+- `.vscode/` 開発設定、`.gitattributes`、`.editorconfig` / `.gitignore` / `.vscodeignore`、検証フィクスチャと `scripts/check_json.js` / `scripts/build_vsix.js` / `scripts/check_vsix.py` を整備
+- 文法・予約語・組み込みメタデータ・スニペット・フォーマッタ・診断解析・モック `activate()` を検証するテストを追加し、CI に `npm run verify` と VSIX の版・manifest・文法 / スニペット JSON・必須ファイル検証を導入
 
 ### 修正
 
-- 診断の一時ファイル共有・グローバルタイマー競合を解消（ドキュメントごとのデバウンス、一意な一時ファイル、版番号による古い結果の破棄、タイムアウト 5 秒、行全体ハイライト）
-- `definedNames` とアウトラインシンボルでコメント・文字列内の `add` / `recipe` を誤検出していた問題を修正し、重複補完を解消
-- `formatText` の文字列・コメント除去処理を本体 `asl format` と同じ状態遷移へ揃え、`#` の後ろに引用符がある行などのエッジケースに対応
-- `README.md` / `README.en.md` の公開手順がタグ push 公開（v0.1.3 以降）と食い違っていた記述、`docs/release-draft.md` の旧版表記（v0.1.2）を最新化
+- 診断のドキュメント間競合を解消（個別デバウンス、一意な一時ファイル、古い結果の破棄、5 秒タイムアウト、行全体の診断範囲）
+- コメント・文字列内の偽 `add` / `recipe` 宣言と重複補完の誤検出を修正し、整形処理を公開済み本体 `asl format` と同じ状態遷移に統一
+- この拡張リポジトリでは無効な非公開脆弱性報告を案内していた日英 SECURITY 文書を修正し、本体リポジトリの有効な報告フォームへ誘導
 
 ### 変更
 
-- `README.md` / `README.en.md`、`CONTRIBUTING.md` / `CONTRIBUTING.en.md`、`SECURITY.md` / `SECURITY.en.md`、`docs/release-draft.md` / `docs/release-draft.en.md` を表形式中心の読みやすい構成へ刷新
-- `.github/workflows/ci.yml` の `check` ジョブで `npm run verify` と VSIX 必須ファイル検証を実行するよう強化
-- `.editorconfig` / `.gitignore` / `.vscodeignore` を整備し、`scripts/package_vscode.py`（オフライン用フォールバック）を `package.json` 準拠へ更新
+- README、CONTRIBUTING、SECURITY、リリース準備文書を日英で表形式中心に整理し、リリース手順・版表記・公開先リンクを更新
+- npm パッケージ／README／VSIX 名／リリース下書きのバージョンを `0.1.4` に統一
 
 ## [0.1.3] - 2026-12-31
 

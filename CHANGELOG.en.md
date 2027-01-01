@@ -6,26 +6,26 @@ The Japanese [CHANGELOG.md](CHANGELOG.md) is canonical for the Aurora Sauce Lang
 
 ## [Unreleased]
 
+## [0.1.4] - 2027-01-01
+
 ### Added
 
-- Curated 128 built-in completions and hover docs aligned with `aurorasauce` `v2.71.0` (verified arity and Japanese descriptions; zero-arg built-ins insert `()`).
-- `aurorasauce.runFile` command with editor title play button (`ProcessExecution` task, no shell interpolation) and `aurorasauce.enableDiagnostics` setting.
-- Enhanced TextMate grammar (declaration keywords, operators, punctuation, curated built-ins) and expanded snippets (8 → 16).
-- Developer environment configs (`.vscode/launch.json`, `tasks.json`, `settings.json`, `extensions.json`), `.gitattributes`, `test/fixtures/sample.asl`, `scripts/check_json.js`, `scripts/build_vsix.js`, and `npm run verify`.
-- Comprehensive unit tests and mocked `activate()` provider tests.
+- Added 128 curated built-in completions and hover docs aligned with the published `aurorasauce` `v2.71.0` release (arity and Japanese descriptions; zero-argument built-ins insert `()`).
+- Added `aurorasauce.runFile` (editor title play button; `ProcessExecution` task runs `asl run` without shell interpolation) and the `aurorasauce.enableDiagnostics` setting.
+- Expanded the TextMate grammar for all 16 keywords, `add` / `recipe` declarations, operators, punctuation, and curated built-ins.
+- Expanded snippets from 8 to 16 and added comment/string-aware indentation and Enter rules.
+- Added `.vscode/` development settings, repository formatting/ignore rules, a sample fixture, JSON/VSIX scripts, unit coverage, and CI verification plus VSIX manifest/version/grammar/snippets/content checks.
 
 ### Fixed
 
-- Race conditions in diagnostics (per-document debounce, unique temp files, version guard, 5s timeout, full-line range).
-- False-positive `add` / `recipe` definitions inside comments/strings and duplicate completion items.
-- Formatter string/comment stripping parity with core `asl format`.
-- Outdated publishing and release-draft version notes.
+- Removed diagnostic races with per-document debounce, unique temporary files, stale-result rejection, a 5-second timeout, and full-line diagnostic ranges.
+- Fixed false `add` / `recipe` declarations inside comments and strings, duplicate completions, and formatter edge cases; aligned formatting state transitions with the published core formatter.
+- Corrected both SECURITY guides: this extension repository has private reporting disabled, so reports now go to the core repository's enabled private reporting form and identify this extension as affected.
 
 ### Changed
 
-- Redesigned `README`, `CONTRIBUTING`, `SECURITY`, and `docs/release-draft` (Japanese and English) with visual summary tables.
-- Strengthened CI `check` job with `npm run verify` and VSIX content verification.
-- Updated `.editorconfig`, `.gitignore`, `.vscodeignore`, and offline fallback packager `scripts/package_vscode.py`.
+- Restructured README, CONTRIBUTING, SECURITY, and release-preparation docs in Japanese and English, and updated release/workflow references and version text.
+- Synchronized the package version, both README version/download references, and release-draft version references at `0.1.4`.
 
 ## [0.1.3] - 2026-12-31
 

@@ -11,7 +11,7 @@ Aurora Sauce Language（`.asl`）向けの VS Code 拡張です。依存パッ�
 | 項目 | 内容 |
 |---|---|
 | 拡張 ID | `i-mabu.aurorasauce` |
-| 現在のバージョン | `0.1.3`（本体リファレンス: `aurora-sauce/aurorasauce` `v2.71.0`） |
+| 現在のバージョン | `0.1.4`（本体リファレンス: `aurora-sauce/aurorasauce` `v2.71.0`） |
 | 対象拡張子 | `.asl`（言語 ID: `aurorasauce`） |
 | 対応 VS Code | `^1.85.0` |
 | ライセンス | Apache-2.0 |
@@ -85,7 +85,7 @@ say today();
 | 方法 | 向いている用途 | 手順 |
 |---|---|---|
 | Marketplace（推奨） | 通常利用・自動更新 | VS Code 拡張機能ビューで「Aurora Sauce Language」を検索、または [Marketplace ページ](https://marketplace.visualstudio.com/items?itemName=i-mabu.aurorasauce) から導入 |
-| VSIX ファイル | オフライン・特定版の固定 | [GitHub Releases](https://github.com/aurora-sauce/vscode-aurorasauce/releases) から `aurorasauce-vscode-0.1.3.vsix` を取得し、「拡張機能: VSIX からインストール...」で選択 |
+| VSIX ファイル | オフライン・特定版の固定 | [GitHub Releases](https://github.com/aurora-sauce/vscode-aurorasauce/releases) から `aurorasauce-vscode-0.1.4.vsix` を取得し、「拡張機能: VSIX からインストール...」で選択 |
 
 ### ほかのエディタを使う場合
 
@@ -104,7 +104,8 @@ say today();
 | `npm run check:syntax` | `extension.js` / テスト / スクリプトの構文チェック |
 | `npm run check:json` | リポジトリ内すべての JSON ファイルの妥当性検証 |
 | `npm run check:links` | Markdown / HTML の相対リンク切れ検証（`scripts/check_links.py`） |
-| `npm run package` | `@vscode/vsce` で `dist/aurorasauce-vscode-<version>.vsix` を生成 |
+| `npm run package` | `@vscode/vsce` で VSIX を生成し、manifest・版・同梱 JSON・必須ファイルを検証 |
+| `npm run check:vsix` | 生成済み VSIX の manifest・package metadata・文法 / スニペット JSON・同梱ファイルを検証 |
 
 オフライン環境でローカル確認したい場合のみ、フォールバックとして `python3 scripts/package_vscode.py` も利用できます（Marketplace 公開用の正式パッケージは `npm run package` を使ってください）。
 
